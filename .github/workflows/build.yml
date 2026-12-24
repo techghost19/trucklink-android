@@ -30,13 +30,37 @@ jobs:
             flutter create --platforms=android --org com.trucklink.controller --project-name trucklink_controller .
           fi
 
+      - name: Add INTERNET permission and cleartext traffic config
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+
+          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
+          xml = manifest_path.read_text(encoding="utf-8")
+
+          perm = '<uses-permission android:name="android.permission.INTERNET"/>'
+          if perm not in xml:
+              xml = xml.replace("<manifest ", "<manifest ", 1)
+              if "<application" in xml:
+                  xml = xml.replace("<application", f"    {perm}\n    <application", 1)
+
+          if "android:usesCleartextTraffic=" not in xml:
+              xml = xml.replace(
+                  "<application",
+                  '<application android:usesCleartextTraffic="true"',
+                  1,
+              )
+
+          manifest_path.write_text(xml, encoding="utf-8")
+          EOF
+
       - name: Install dependencies
         run: flutter pub get
 
       - name: Build release APK
         run: flutter build apk --release
 
-      - name: Upload APK artifact
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
           name: trucklink-android-apk
