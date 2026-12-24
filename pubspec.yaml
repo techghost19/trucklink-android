@@ -1,0 +1,15 @@
+name: trucklink_controller
+description: Android controller for TruckLink ETS2 Bridge
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  web_socket_channel: ^3.0.3
+
+flutter:
+  uses-material-design: true
