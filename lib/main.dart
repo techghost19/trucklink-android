@@ -124,7 +124,7 @@ class _ConsoleHomePageState extends State<ConsoleHomePage> {
   }
 
   void _log(String msg) {
-    final now = TimeOfDay.now();
+    final now = DateTime.now();
     final stamp =
         '${now.hour.toString().padLeft(2, '0')}:${now.minute.toString().padLeft(2, '0')}:${now.second.toString().padLeft(2, '0')}';
     setState(() {
